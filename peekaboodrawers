@@ -1,0 +1,310 @@
+import React, { useState } from "react";
+
+// Simple inline SVG logo so the page feels branded from the start
+function PeekabooLogo({ className = "h-8 w-auto" }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 512 128"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Peekaboo Drawers logo"
+    >
+      <defs>
+        <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stopColor="#F59E0B" />
+          <stop offset="50%" stopColor="#EF4444" />
+          <stop offset="100%" stopColor="#8B5CF6" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="128" height="128" rx="24" fill="url(#g)" />
+      {/* Drawer icon */}
+      <g transform="translate(24,28)">
+        <rect x="0" y="0" width="80" height="28" rx="6" fill="#fff"/>
+        <circle cx="40" cy="14" r="4" fill="#111827"/>
+        <rect x="0" y="34" width="80" height="28" rx="6" fill="#fff"/>
+        <circle cx="40" cy="48" r="4" fill="#111827"/>
+      </g>
+      {/* Wordmark */}
+      <text x="150" y="54" fontFamily="Poppins, ui-sans-serif, system-ui" fontWeight="800" fontSize="34" fill="#111827">Peekaboo</text>
+      <text x="150" y="98" fontFamily="Poppins, ui-sans-serif, system-ui" fontWeight="600" fontSize="34" fill="#111827">Drawers</text>
+    </svg>
+  );
+}
+
+// Badge component
+const Badge = ({ children }) => (
+  <span className="inline-flex items-center rounded-full border border-gray-200 px-3 py-1 text-xs font-medium tracking-wide text-gray-700 bg-white shadow-sm">{children}</span>
+);
+
+// Feature card
+const Feature = ({ title, children, icon }) => (
+  <div className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:shadow-md">
+    <div className="mb-4 flex items-center gap-3">
+      <div className="grid h-10 w-10 place-items-center rounded-xl bg-gray-50 border border-gray-200">
+        {icon}
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+    </div>
+    <p className="text-gray-600 text-sm leading-6">{children}</p>
+  </div>
+);
+
+// Pricing card
+const Price = ({ plan, price, children, ctaLabel }) => (
+  <div className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <h3 className="text-base font-semibold text-gray-900">{plan}</h3>
+    <div className="mt-4 flex items-baseline gap-1">
+      <span className="text-3xl font-extrabold text-gray-900">{price}</span>
+      <span className="text-sm text-gray-500">/ unit</span>
+    </div>
+    <ul className="mt-4 space-y-2 text-sm text-gray-600">
+      {children}
+    </ul>
+    <button className="mt-6 w-full rounded-xl bg-gray-900 px-4 py-2.5 text-white font-medium hover:opacity-90">{ctaLabel}</button>
+  </div>
+);
+
+// Simple product card showing 3x3 and 4x4 options
+const ProductCard = ({ size, imageLabel }) => (
+  <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+    <div className="aspect-[4/3] w-full rounded-xl bg-gradient-to-br from-orange-50 via-rose-50 to-violet-50 grid place-items-center border border-gray-200">
+      <div className="text-center">
+        <div className="mx-auto mb-3 h-10 w-10 rounded-lg bg-white border border-gray-200 grid place-items-center">
+          <div className="h-5 w-5 rounded-sm bg-gray-900"/>
+        </div>
+        <p className="text-xs text-gray-500">{imageLabel}</p>
+      </div>
+    </div>
+    <div className="mt-3 flex items-center justify-between">
+      <div>
+        <h4 className="text-base font-semibold text-gray-900">{size} Peekaboo Drawers</h4>
+        <p className="text-xs text-gray-500">Solid wood • Montessori-inspired</p>
+      </div>
+      <button className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm hover:bg-gray-50">Learn more</button>
+    </div>
+  </div>
+);
+
+export default function Page() {
+  const [email, setEmail] = useState("");
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 text-gray-900">
+      {/* NAVBAR */}
+      <header className="sticky top-0 z-40 w-full backdrop-blur bg-white/70 border-b border-gray-100">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <PeekabooLogo className="h-10" />
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#product" className="hover:text-gray-600">Product</a>
+            <a href="#features" className="hover:text-gray-600">Features</a>
+            <a href="#pricing" className="hover:text-gray-600">Wholesale</a>
+            <a href="#faq" className="hover:text-gray-600">FAQ</a>
+            <a href="#contact" className="hover:text-gray-600">Contact</a>
+          </nav>
+          <a href="#contact" className="rounded-xl bg-gray-900 text-white px-4 py-2 text-sm font-medium hover:opacity-90">Get a quote</a>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="mx-auto max-w-6xl px-4 pt-12 pb-8">
+        <div className="flex flex-col-reverse md:grid md:grid-cols-2 md:items-center gap-10">
+          <div>
+            <Badge>Montessori-inspired sensory play</Badge>
+            <h1 className="mt-4 text-4xl md:text-5xl font-extrabold leading-tight">Peekaboo Drawers
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-rose-500 to-violet-600">Play. Discover. Repeat.</span>
+            </h1>
+            <p className="mt-4 text-gray-600 text-lg leading-7">
+              A tactile wooden toy with satisfying pull-out drawers that spark curiosity, develop fine motor skills, and deliver endless peekaboo surprises.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="#product" className="rounded-xl bg-gray-900 px-5 py-3 text-white font-medium hover:opacity-90 text-center">Explore models</a>
+              <a href="#contact" className="rounded-xl border border-gray-300 px-5 py-3 font-medium hover:bg-gray-50 text-center">Partner with us</a>
+            </div>
+            {/* Email capture */}
+            <form className="mt-6 flex max-w-md gap-2" onSubmit={(e)=>{e.preventDefault(); alert(`Thanks! We'll be in touch at ${email}.`);}}>
+              <input
+                value={email}
+                onChange={(e)=>setEmail(e.target.value)}
+                type="email"
+                required
+                placeholder="Enter your email"
+                className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900/10"
+              />
+              <button className="rounded-xl bg-gray-900 px-4 py-3 text-white text-sm font-medium hover:opacity-90">Notify me</button>
+            </form>
+          </div>
+          <div className="relative">
+            <div className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-orange-100 via-rose-100 to-violet-100 blur-2xl"/>
+            <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-lg">
+              {/* Mock product image */}
+              <div className="aspect-square w-full rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 grid place-items-center">
+                <div className="grid grid-cols-3 gap-2">
+                  {Array.from({length:9}).map((_,i)=> (
+                    <div key={i} className="h-12 w-12 rounded-md bg-gray-900/90"/>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-3 text-center text-sm text-gray-500">3×3 Peekaboo Drawers mockup</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TRUST */}
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="rounded-xl border border-gray-200 bg-white p-4 text-center text-sm">Child-safe finishes</div>
+          <div className="rounded-xl border border-gray-200 bg-white p-4 text-center text-sm">Sustainably sourced wood</div>
+          <div className="rounded-xl border border-gray-200 bg-white p-4 text-center text-sm">Lab-tested durability</div>
+          <div className="rounded-xl border border-gray-200 bg-white p-4 text-center text-sm">Parent-approved play</div>
+        </div>
+      </section>
+
+      {/* PRODUCT */}
+      <section id="product" className="mx-auto max-w-6xl px-4 py-10">
+        <div className="mb-8 flex items-end justify-between">
+          <div>
+            <h2 className="text-2xl font-bold">Choose your Peekaboo</h2>
+            <p className="text-gray-600 text-sm mt-1">Two sizes to fit your space and your little explorer.</p>
+          </div>
+          <a href="#contact" className="text-sm font-medium underline underline-offset-4">Wholesale & custom finishes →</a>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2">
+          <ProductCard size="3×3" imageLabel="Nine drawers • Compact" />
+          <ProductCard size="4×4" imageLabel="Sixteen drawers • Expanded play" />
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section id="features" className="mx-auto max-w-6xl px-4 py-10">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold">Why kids (and parents) love it</h2>
+          <p className="text-gray-600 text-sm mt-1">Designed for discovery, durability, and delightful repetition.</p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          <Feature title="Fine Motor Mastery" icon={<span className="text-xl">🧠</span>}>
+            Pulling drawers builds grasp strength, hand-eye coordination, and bilateral movement—all foundational pre-writing skills.
+          </Feature>
+          <Feature title="Montessori-Friendly" icon={<span className="text-xl">🌿</span>}>
+            Simple, self-directed play. No batteries, no sounds—just cause-and-effect joy that scales with your child’s curiosity.
+          </Feature>
+          <Feature title="Made to Last" icon={<span className="text-xl">🪵</span>}>
+            Solid wood, rounded corners, and durable construction for everyday play in homes, daycares, and therapy clinics.
+          </Feature>
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section id="pricing" className="mx-auto max-w-6xl px-4 py-10">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold">Wholesale & Pre‑Order</h2>
+          <p className="text-gray-600 text-sm mt-1">Flexible options for families, retailers, and clinics.</p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          <Price plan="Family Pre‑Order" price="$89" ctaLabel="Reserve 3×3">
+            <li>3×3 model, natural finish</li>
+            <li>Child-safe varnish</li>
+            <li>Ships in 4–6 weeks*</li>
+          </Price>
+          <Price plan="Clinic / Retail" price="$139" ctaLabel="Reserve 4×4">
+            <li>4×4 model, natural finish</li>
+            <li>Volume discounts (10+)</li>
+            <li>POS shelf talkers included</li>
+          </Price>
+          <Price plan="Custom" price="From $159" ctaLabel="Request quote">
+            <li>Custom colors & branding</li>
+            <li>Logo engraving available</li>
+            <li>Lead time based on spec</li>
+          </Price>
+        </div>
+        <p className="mt-4 text-xs text-gray-500">*Lead times are placeholders—update once manufacturing is finalized.</p>
+      </section>
+
+      {/* SOCIAL PROOF */}
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div className="grid gap-6 md:grid-cols-3">
+            {["Keeps my toddler engaged for 30 minutes!","Perfect for my play therapy sessions.","Beautiful, sturdy, and quiet (hallelujah)."].map((q,i)=> (
+              <blockquote key={i} className="text-sm text-gray-700">
+                “{q}”
+                <footer className="mt-2 text-xs text-gray-500">— Happy parent</footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="mx-auto max-w-6xl px-4 py-10">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold">FAQ</h2>
+          <p className="text-gray-600 text-sm mt-1">Everything you might be wondering.</p>
+        </div>
+        <div className="space-y-4">
+          {[
+            {q:"What ages is Peekaboo Drawers for?", a:"Best for 10–36 months with supervision. Older kids still enjoy hide-and-seek object play."},
+            {q:"What finishes do you use?", a:"Water-based, child-safe finishes. Natural wood is standard; colors available on custom orders."},
+            {q:"Do the drawers come out completely?", a:"Yes—by design. This supports object permanence learning and clean-up routines."},
+          ].map((item,i)=> (
+            <details key={i} className="group rounded-xl border border-gray-200 bg-white p-4">
+              <summary className="cursor-pointer list-none font-medium">{item.q}</summary>
+              <p className="mt-2 text-sm text-gray-600">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="mx-auto max-w-6xl px-4 py-12">
+        <div className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
+          <div className="grid gap-8 md:grid-cols-2">
+            <div>
+              <h2 className="text-2xl font-bold">Let’s build something delightful</h2>
+              <p className="mt-2 text-sm text-gray-600">Tell us about your needs—wholesale, custom colors, or distribution partnerships. We’ll reply within 1 business day.</p>
+              <ul className="mt-4 space-y-2 text-sm text-gray-700">
+                <li>• Email: hello@peekaboodrawers.com</li>
+                <li>• Instagram: @peekaboodrawers</li>
+                <li>• Denver, CO</li>
+              </ul>
+            </div>
+            <form className="grid gap-3" onSubmit={(e)=>{e.preventDefault(); alert("Thanks! We'll get back to you shortly.");}}>
+              <input required placeholder="Your name" className="rounded-xl border border-gray-300 px-4 py-3 text-sm" />
+              <input required type="email" placeholder="Email address" className="rounded-xl border border-gray-300 px-4 py-3 text-sm" />
+              <input placeholder="Company (optional)" className="rounded-xl border border-gray-300 px-4 py-3 text-sm" />
+              <select className="rounded-xl border border-gray-300 px-4 py-3 text-sm">
+                <option>Inquiry type</option>
+                <option>Family pre‑order</option>
+                <option>Retail / wholesale</option>
+                <option>Clinic / therapy</option>
+                <option>Custom / branding</option>
+              </select>
+              <textarea rows={4} placeholder="Tell us more…" className="rounded-xl border border-gray-300 px-4 py-3 text-sm" />
+              <button className="mt-1 rounded-xl bg-gray-900 px-5 py-3 text-white text-sm font-medium hover:opacity-90">Send message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-gray-200 bg-white/60">
+        <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-gray-600">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <PeekabooLogo className="h-8" />
+              <span>© {new Date().getFullYear()} Peekaboo Drawers</span>
+            </div>
+            <div className="flex gap-6">
+              <a href="#features" className="hover:text-gray-800">Features</a>
+              <a href="#pricing" className="hover:text-gray-800">Wholesale</a>
+              <a href="#faq" className="hover:text-gray-800">FAQ</a>
+              <a href="#contact" className="hover:text-gray-800">Contact</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
